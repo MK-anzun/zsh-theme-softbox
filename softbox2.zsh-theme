@@ -1,14 +1,10 @@
 # softbox2.zsh-theme
-# 兼容 Oh My Zsh 的双行提示符主题
-# 右侧 IP / RAM 整体左对齐，最长项右侧贴近终端右边缘
-
-# 如主题被重新 source，避免重复 hook
 precmd_functions=(${precmd_functions:#_softbox_precmd})
 
 # 尽量放在 precmd 队列最前，保证 $? 是上一条用户命令的真实退出码
 precmd_functions=(_softbox_precmd $precmd_functions)
 
-# 低调配色
+# 配色
 C_RESET="%f"
 C_CYAN="%F{109}"
 C_BLUE="%F{110}"
@@ -320,18 +316,15 @@ _softbox_precmd() {
         jobs_part_colored=" ${C_GRAY}|${C_RESET} ${C_CYAN}${SOFTBOX_JOBS}jobs${C_RESET}"
     fi
 
-    # 第一行纯文本，用于计算显示宽度
     local left_prefix_plain="┌[${user}@${host}] - [${cwd}]"
     local plain_left1="${left_prefix_plain}${git_part_plain} -- [${now}]${jobs_part_plain}"
 
     local plain_ip="[${SOFTBOX_NIC}:${SOFTBOX_IP}]"
 
-    # RAM 里的 % 必须转义，否则会被提示符解释
     local ram_plain="[RAM: ${SOFTBOX_RAM}]"
     ram_plain="${ram_plain//\%/%%}"
     local ram_shown="${SOFTBOX_RAM//\%/%%}"
 
-    # Zsh 的 (m) 用于计算多字节显示宽度
     local w_left1=${(m)#plain_left1}
     local w_ip=${(m)#plain_ip}
     local w_ram=${(m)#ram_plain}
@@ -343,12 +336,9 @@ _softbox_precmd() {
         cols=$(tput cols 2>/dev/null || print 80)
     fi
 
-    # 第一行左侧到右侧块起始位置之间的空格数
     local pad1=$(( cols - w_left1 - max_right ))
     (( pad1 < 1 )) && pad1=1
 
-    # 如果 RAM 比 IP 短，则给 RPROMPT 尾部补空格，
-    # 使 RAM 与 IP 左对齐，而不是各自贴右。
     local pad_ram=$(( max_right - w_ram ))
 
     local spaces_pad1=""
@@ -373,10 +363,8 @@ _softbox_precmd() {
     fi
 
     # 第一行 + 第二行左侧提示符
-    # 注意：exit_code 必须在 precmd 最开始捕获
     PROMPT="${colored_left1}${spaces_pad1}${colored_ip}
 ${C_CYAN}└'${C_RESET}${exit_color}${exit_code}${C_RESET}${C_GRAY}|${C_RESET}${venv_part_colored}${C_CYAN}>>>${C_RESET} "
 
-    # 第二行右侧 RAM；RPROMPT 自动右对齐
     RPROMPT="${colored_ram}${spaces_ram}"
 }
