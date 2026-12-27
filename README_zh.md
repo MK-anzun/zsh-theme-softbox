@@ -20,9 +20,11 @@
 
 ```zsh
 mkdir -p ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes
+```
 
+```zsh
 curl -fLo ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/softbox2.zsh-theme \
-  https://raw.githubusercontent.com/<你的用户名>/<仓库名>/main/softbox2.zsh-theme
+  https://raw.githubusercontent.com/MK-anzun/zsh-theme-softbox/main/softbox2.zsh-theme
 ```
 
 ### 2.设置主题
@@ -43,7 +45,7 @@ rm ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/softbox2.zsh-theme
 
 然后将 `~/.zshrc` 中的 `ZSH_THEME` 改回你之前的主题。
 
-##脏工作区标记
+## 脏工作区标记
 
     ?n 未跟踪
 
